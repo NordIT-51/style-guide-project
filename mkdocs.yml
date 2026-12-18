@@ -5,6 +5,7 @@ theme:
   language: ru
   features:
     - navigation.sections
+    - navigation.top
     - search.suggest
 markdown_extensions:
   - admonition
@@ -18,14 +19,17 @@ nav:
       - Обзор: guide/index.md
       - Область применения: guide/scope.md
       - Язык и термины: guide/language.md
+      - Глоссарий: guide/glossary.md
       - Структура документов: guide/structure.md
       - Формат и Markdown: guide/formatting.md
       - REST API: guide/api.md
       - Доступность текста: guide/accessibility.md
       - Качество: guide/quality.md
+      - Чек-лист ревью: guide/review-checklist.md
   - Примеры:
       - Быстрый старт: examples/quickstart.md
       - Справочник операции: examples/get-availability.md
+  - История изменений: changelog.md
   - Источники: sources.md
 extra:
   version: 1.0.0
