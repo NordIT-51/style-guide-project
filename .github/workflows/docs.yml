@@ -17,14 +17,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: pip install -r requirements.txt
-      - run: npm install -g markdownlint-cli2
+      - run: python -m pip install -r requirements.txt
+      - run: npm install -g markdownlint-cli2@0.23.3
       - run: markdownlint-cli2 "docs/**/*.md" "README.md" "CONTRIBUTING.md"
       - run: python scripts/check_examples.py
       - run: mkdocs build --strict
 
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: validate
     runs-on: ubuntu-latest
     permissions:
@@ -38,7 +38,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -r requirements.txt
+      - run: python -m pip install -r requirements.txt
       - run: mkdocs build --strict
       - uses: actions/upload-pages-artifact@v3
         with:
